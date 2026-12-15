@@ -1,59 +1,395 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <!-- Basic metadata and local assets: no external fonts or runtime dependencies. -->
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4f3e9">
-  <meta name="description" content="Iñigo Jose Agunod — a computer science student exploring Linux, AWS, and cloud infrastructure. Projects, skills, and certificates.">
-  <title>Iñigo Agunod — Cloud & Infrastructure</title>
-  <link rel="stylesheet" href="styles.css?v=centered-navigation-3">
-  <script src="script.js?v=profile-details-2" defer></script>
-</head>
-<body id="home">
-  <!-- Keyboard users can jump straight to the content. -->
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="header wrap">
-    <a class="brand brand-name" href="profile.html" aria-label="Iñigo Agunod profile">IÑIGO AGUNOD</a>
-    <nav aria-label="Main navigation">
-      <a href="profile.html">Profile</a>
-      <a href="#about">About</a><a href="#projects">Projects</a><a href="#certificates">Certificates</a>
-    </nav>
-    <a class="button small" href="#contact">Let’s connect <span aria-hidden="true">↗</span></a>
-  </header>
-  <main id="main">
-    <!-- A CSS-only atmospheric graphic keeps the opening screen lightweight. -->
-    <section class="hero wrap" aria-labelledby="hero-title">
-      <div class="hero-top"><p class="eyebrow">IÑIGO JOSE AGUNOD / PERSONAL PORTFOLIO</p><span class="eyebrow location">BASED IN THE PHILIPPINES</span></div>
-      <div class="cloud-art" aria-hidden="true"><i></i><i></i><i></i><div class="orbit"></div></div>
-      <h1 id="hero-title">Curious mind.<br>Cloud<span class="serif"> ambitions.</span></h1>
-      <div class="hero-bottom"><p>I’m Iñigo, a computer science student drawn to Linux, servers, and the systems behind the screen.</p><a class="button" href="#projects">Explore my work <span aria-hidden="true">↘</span></a></div>
-      <div class="hero-caption"><span>LEARNING BY BUILDING</span><span>LINUX · AWS · INFRASTRUCTURE</span><a href="#about" aria-label="Scroll to about">SCROLL TO EXPLORE ↓</a></div>
-    </section>
-    <!-- A brief introduction invites visitors to explore the fuller profile. -->
-    <section class="about section wrap" id="about">
-      <p class="eyebrow">01 / THE PERSON BEHIND THE TERMINAL</p>
-      <div class="split"><h2>I like knowing<br>how things <em>work.</em></h2><div><p class="lead">Especially the parts you don’t see.</p><p>I’m a computer science student exploring the systems that keep things running. From Linux to cloud infrastructure, I learn best by getting hands-on and building with others.</p><a class="text-link" href="profile.html">Meet the person behind the projects ↗</a></div></div>
-    </section>
-    <!-- Short project previews lead to the full context on the profile page. -->
-    <section class="projects section" id="projects"><div class="wrap">
-      <div class="section-heading"><div><p class="eyebrow">02 / A FEW THINGS I’M WORKING ON</p><h2>Learning, <em>in practice.</em></h2></div><a class="text-link" href="profile.html#projects">Explore my projects ↗</a></div>
-      <div class="profile-project-grid">
-        <article><p class="eyebrow">GROUP PROJECT</p><h3>CodeBreak</h3><p>Turning programming practice into an exploration game.</p><a class="text-link" href="profile.html#codebreak">See my contributions ↗</a></article>
-        <article><p class="eyebrow">THESIS · IN PROGRESS</p><h3>LogAegis</h3><p>Exploring more trustworthy activity records for computer laboratories.</p><a class="text-link" href="profile.html#logaegis">Explore the proposed system ↗</a></article>
-        <article><p class="eyebrow">HANDS-ON PRACTICE</p><h3>Cloud foundations</h3><p>Taking the next step from a local terminal to cloud infrastructure.</p><a class="text-link" href="profile.html#cloud-foundations">Follow my learning ↗</a></article>
+  <head>
+    <!-- Basic metadata and local assets: no external fonts or runtime dependencies. -->
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f4f3e9" />
+    <meta
+      name="description"
+      content="Iñigo Jose Agunod — a computer science student exploring Linux, AWS, and cloud infrastructure. Projects, skills, and certificates."
+    />
+    <title>Iñigo Agunod — Cloud & Infrastructure</title>
+    <link rel="stylesheet" href="styles.css?v=portfolio-4" />
+    <script src="script.js?v=portfolio-4" defer></script>
+  </head>
+  <body id="home">
+    <!-- Keyboard users can jump straight to the content. -->
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="header">
+      <div class="wrap bar">
+        <a class="brand-name" href="index.html" aria-label="Iñigo Agunod home">IÑIGO AGUNOD</a>
+        <button class="menu-toggle" aria-controls="navigation" aria-expanded="false" hidden>Menu</button>
+        <nav id="navigation" aria-label="Main navigation">
+          <a href="#home">Home</a>
+          <a href="profile.html">Profile</a>
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="profile.html#interests">Interests</a>
+          <a href="#projects">Projects</a>
+          <a href="#certificates">Certificates</a>
+        </nav>
+        <a class="button contact-shortcut" href="#contact">Contact</a>
       </div>
-    </div></section>
-    <!-- The complete certificate collection is available on the profile. -->
-    <section class="certificates section wrap" id="certificates">
-      <div class="section-heading"><div><p class="eyebrow">03 / ALWAYS A STUDENT</p><h2>Small steps.<br><em>More to learn.</em></h2></div><div><p>Seminars, coursework, and new perspectives.<br>A record of the learning along the way.</p><a class="text-link" href="profile.html#certificates">View my certificates ↗</a></div></div>
-    </section>
-    <!-- Direct email and supplied public profiles give visitors three contact options. -->
-    <section class="contact section" id="contact"><div class="wrap"><p class="eyebrow">04 / WHAT’S NEXT?</p><h2>Good things start<br>with a <em>connection.</em></h2><div class="contact-bottom"><p>Have a project, an opportunity, or something<br>interesting to share? Let’s get in touch.</p><div class="contact-links"><a class="button light" href="mailto:inigojose.agunod@gmail.com">inigojose.agunod@gmail.com ↗</a><div class="social-links"><a class="button light" href="https://www.linkedin.com/in/i%C3%B1igo-agunod-12448138b" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a class="button light" href="https://github.com/Inigo-hash" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div></div></div></section>
-    <!-- An end-of-page invitation makes the fuller profile easy to discover. -->
-    <section class="profile-invitation wrap" aria-labelledby="invitation-title"><div><p class="eyebrow">BEYOND THE INTRODUCTION</p><h2 id="invitation-title">There’s more <em>to the story.</em></h2><p>Get to know my interests, current skills, and the work behind the highlights.</p></div><a class="button" href="profile.html">Learn more about me ↗</a></section>
-  </main>
-  <footer class="wrap"><a class="brand brand-name" href="profile.html" aria-label="Iñigo Agunod profile">IÑIGO AGUNOD</a><p>© <span id="year">2026</span> Iñigo Jose Agunod</p><a class="back-to-top" href="#home">Back to top ↑</a></footer>
+    </header>
+    <main id="main">
+      <!-- A CSS-only atmospheric graphic keeps the opening screen lightweight. -->
+      <section class="hero wrap" aria-labelledby="hero-title">
+        <div class="hero-top">
+          <p class="eyebrow">IÑIGO JOSE AGUNOD / PERSONAL PORTFOLIO</p>
+          <span class="eyebrow location">BASED IN THE PHILIPPINES</span>
+        </div>
+        <div class="cloud-art" aria-hidden="true">
+          <i></i>
+          <i></i>
+          <i></i>
+          <div class="orbit"></div>
+        </div>
+        <h1 id="hero-title">
+          Curious mind.
+          <br />
+          Cloud
+          <span class="serif">ambitions.</span>
+        </h1>
+        <div class="hero-bottom">
+          <p>
+            I’m Iñigo Agunod, a computer science student in the Philippines pursuing Cloud Engineering and
+            DevOps.
+          </p>
+          <div class="actions">
+            <a class="button" href="#projects">Explore my work ↓</a>
+            <a class="text-link" href="resume.html">View résumé ↗</a>
+          </div>
+        </div>
+        <div class="hero-caption">
+          <span>LEARNING BY BUILDING</span>
+          <span>LINUX · AWS · INFRASTRUCTURE</span>
+          <a href="#about" aria-label="Scroll to about">SCROLL TO EXPLORE ↓</a>
+        </div>
+      </section>
+      <!-- A brief introduction invites visitors to explore the fuller profile. -->
+      <section class="about section wrap" id="about">
+        <p class="eyebrow">THE PERSON BEHIND THE TERMINAL</p>
+        <div class="split">
+          <h2>
+            I like knowing
+            <br />
+            how things
+            <em>work.</em>
+          </h2>
+          <div>
+            <p class="lead">Especially the parts you don’t see.</p>
+            <p>
+              I’m in my third year of computer science. I practice Linux administration on CachyOS and
+              connect to AWS servers from my terminal. I’m looking for a Cloud or DevOps OJT placement in
+              2027.
+            </p>
+            <a class="text-link" href="profile.html">Meet the person behind the projects ↗</a>
+          </div>
+        </div>
+      </section>
+      <section id="skills" class="wrap skills-overview">
+        <div>
+          <h2>
+            Skills in
+            <em>practice.</em>
+          </h2>
+          <a class="text-link" href="profile.html#skills">Skills & interests ↗</a>
+        </div>
+        <dl class="experience">
+          <dt>Cloud & systems</dt>
+          <dd>AWS EC2, SSH, Linux and networking fundamentals</dd>
+          <dt>Development</dt>
+          <dd>Python, C++, JavaScript and CSS</dd>
+          <dt>Collaboration</dt>
+          <dd>Git, GitHub and pull requests</dd>
+        </dl>
+      </section>
+      <!-- Short project previews lead to the full context on the profile page. -->
+      <section class="projects section" id="projects">
+        <div class="wrap">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">A FEW THINGS I’M WORKING ON</p>
+              <h2>
+                Selected
+                <em>projects.</em>
+              </h2>
+            </div>
+            <a class="text-link" href="profile.html#projects">Explore my projects ↗</a>
+          </div>
+          <div class="profile-project-grid">
+            <article>
+              <a href="assets/codebreak.webp" class="preview" aria-label="Enlarge CodeBreak preview">
+                <img
+                  width="1200"
+                  height="675"
+                  src="assets/codebreak.webp"
+                  loading="lazy"
+                  alt="CodeBreak gameplay showing the player, inventory and progress controls"
+                />
+              </a>
+              <p class="eyebrow">Group project</p>
+              <h3>CodeBreak</h3>
+              <p>Python · Git</p>
+              <div class="actions">
+                <a class="text-link" href="profile.html#codebreak">View CodeBreak details</a>
+                <a
+                  class="text-link"
+                  href="https://github.com/Inigo-hash/CodeBreak"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Repository ↗
+                </a>
+              </div>
+            </article>
+            <article>
+              <a href="assets/logaegis.webp" class="preview" aria-label="Enlarge LogAegis preview">
+                <img
+                  width="1200"
+                  height="675"
+                  src="assets/logaegis.webp"
+                  loading="lazy"
+                  alt="LogAegis administrator overview with sample data in preview mode"
+                />
+              </a>
+              <p class="eyebrow">Thesis · Prototype</p>
+              <h3>LogAegis</h3>
+              <p>JavaScript · CSS</p>
+              <div class="actions">
+                <a class="text-link" href="profile.html#logaegis">View LogAegis details</a>
+                <a
+                  class="text-link"
+                  href="https://github.com/Inigo-hash/LogAegis"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Repository ↗
+                </a>
+              </div>
+            </article>
+            <article>
+              <div class="terminal">
+                <span>My practice setup</span>
+                <p>CachyOS terminal</p>
+                <p>↓ SSH key</p>
+                <p>Linux on AWS EC2</p>
+              </div>
+              <p class="eyebrow">Ongoing practice</p>
+              <h3>Cloud foundations</h3>
+              <p>AWS EC2 · Linux · SSH</p>
+              <div class="actions">
+                <a class="text-link" href="profile.html#cloud-foundations">
+                  View Cloud foundations details
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section id="certificates" class="certificates section wrap">
+        <div class="section-heading">
+          <h2>
+            Certificates
+            <em>& learning.</em>
+          </h2>
+          <a class="text-link" href="profile.html#certificates">View gallery on profile ↗</a>
+        </div>
+        <div class="certificate-grid">
+          <article class="certificate">
+            <a class="certificate-image" href="assets/certificates/thesis.webp" data-certificate>
+              <img
+                src="assets/certificates/thesis-thumb.webp"
+                width="640"
+                height="453"
+                loading="lazy"
+                decoding="auto"
+                alt="Certificate of participation awarded to Inigo Jose Agunod for Thesis: Far From Home"
+              />
+              <span>View certificate ↗</span>
+            </a>
+            <div class="certificate-meta">
+              <span>PARTICIPATION</span>
+              <time datetime="2026-08-29">AUG 2026</time>
+            </div>
+            <h3>Thesis: Far From Home</h3>
+            <p>
+              Navigating Program-Specific Frontiers
+              <br />
+              UE–CCSS RND Unit
+            </p>
+            <a
+              class="text-link original"
+              href="assets/certificates/thesis.webp"
+              aria-label="Full-size image of Thesis: Far From Home"
+            >
+              Full-size image ↗
+            </a>
+          </article>
+          <article class="certificate">
+            <a class="certificate-image" href="assets/certificates/data-science.webp" data-certificate>
+              <img
+                src="assets/certificates/data-science-thumb.webp"
+                width="640"
+                height="452"
+                loading="lazy"
+                decoding="auto"
+                alt="Certificate of appreciation for participation in A Day in a Life: An Inside Look on the Data Science Industry"
+              />
+              <span>View certificate ↗</span>
+            </a>
+            <div class="certificate-meta">
+              <span>APPRECIATION</span>
+              <time datetime="2026-03-17">MAR 2026</time>
+            </div>
+            <h3>A Day in a Life</h3>
+            <p>
+              An Inside Look on the Data Science Industry
+              <br />
+              UE Manila · Data Science Society
+            </p>
+            <a
+              class="text-link original"
+              href="assets/certificates/data-science.webp"
+              aria-label="Full-size image of A Day in a Life"
+            >
+              Full-size image ↗
+            </a>
+          </article>
+          <article class="certificate">
+            <a class="certificate-image" href="assets/certificates/codechum.webp" data-certificate>
+              <img
+                src="assets/certificates/codechum-thumb.webp"
+                width="640"
+                height="494"
+                loading="lazy"
+                decoding="auto"
+                alt="CodeChum certificate of completion in C++ Object-Oriented Programming for Inigo Agunod"
+              />
+              <span>View certificate ↗</span>
+            </a>
+            <div class="certificate-meta">
+              <span>COURSE COMPLETION</span>
+              <time datetime="2025-10-21">OCT 2025</time>
+            </div>
+            <h3>C++ Object-Oriented Programming</h3>
+            <p>CCS 2102 · CodeChum</p>
+            <a
+              class="text-link original"
+              href="assets/certificates/codechum.webp"
+              aria-label="Full-size image of C++ Object-Oriented Programming"
+            >
+              Full-size image ↗
+            </a>
+          </article>
+          <article class="certificate">
+            <a class="certificate-image" href="assets/certificates/portfolio.webp" data-certificate>
+              <img
+                src="assets/certificates/portfolio-thumb.webp"
+                width="640"
+                height="480"
+                loading="lazy"
+                decoding="auto"
+                alt="Certificate of participation for Iñigo Jose Agunod in Crafting Your Career: Portfolio Building 101"
+              />
+              <span>View certificate ↗</span>
+            </a>
+            <div class="certificate-meta">
+              <span>PARTICIPATION</span>
+              <time datetime="2025-03-11">MAR 2025</time>
+            </div>
+            <h3>Crafting Your Career</h3>
+            <p>
+              Portfolio Building 101
+              <br />
+              CCSS Student Council
+            </p>
+            <a
+              class="text-link original"
+              href="assets/certificates/portfolio.webp"
+              aria-label="Full-size image of Crafting Your Career"
+            >
+              Full-size image ↗
+            </a>
+          </article>
+        </div>
+      </section>
+      <!-- An end-of-page invitation makes the fuller profile easy to discover. -->
+      <section class="profile-invitation wrap" aria-labelledby="invitation-title">
+        <div>
+          <p class="eyebrow">BEYOND THE INTRODUCTION</p>
+          <h2 id="invitation-title">
+            There’s more
+            <em>to the story.</em>
+          </h2>
+          <p>Get to know my interests, current skills, and the work behind the highlights.</p>
+        </div>
+        <a class="button" href="profile.html">Learn more about me ↗</a>
+      </section>
+      <!-- Direct email and supplied public profiles give visitors three contact options. -->
+      <section class="contact section" id="contact">
+        <div class="wrap">
+          <p class="eyebrow">WHAT’S NEXT?</p>
+          <h2>
+            Good things start
+            <br />
+            with a
+            <em>connection.</em>
+          </h2>
+          <div class="contact-bottom">
+            <p>I’m seeking a Cloud or DevOps OJT placement in 2027. Have an opportunity or a question?</p>
+            <div class="contact-links">
+              <a class="button light" href="mailto:inigojose.agunod@gmail.com">
+                <span>inigojose.agunod@gmail.com</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <button class="copy-email" hidden>Copy email</button>
+              <span role="status" id="copy-status"></span>
+              <div class="social-links">
+                <a
+                  class="button light"
+                  href="https://www.linkedin.com/in/i%C3%B1igo-agunod-12448138b"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  LinkedIn ↗
+                </a>
+                <a
+                  class="button light"
+                  href="https://github.com/Inigo-hash"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  GitHub ↗
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <a class="brand brand-name" href="profile.html" aria-label="Iñigo Agunod profile">IÑIGO AGUNOD</a>
+      <p>
+        ©
+        <span id="year">2026</span>
+        Iñigo Jose Agunod
+      </p>
+      <a class="back-to-top" href="#home">Back to top ↑</a>
+    </footer>
 
-</body>
+    <dialog id="certificate-dialog" aria-labelledby="viewer-title">
+      <div class="viewer-toolbar">
+        <h2 id="viewer-title">Certificate</h2>
+        <form method="dialog">
+          <button class="button small" aria-label="Close certificate viewer">Close ×</button>
+        </form>
+      </div>
+      <img id="certificate-full" alt="" />
+      <a id="certificate-original" class="text-link" target="_blank" rel="noopener noreferrer">
+        Open full-size image ↗
+      </a>
+    </dialog>
+  </body>
 </html>
