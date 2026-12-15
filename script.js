@@ -2,64 +2,50 @@
 const year = document.querySelector('#year');
 if (year) year.textContent = new Date().getFullYear();
 
-/* Enhance ordinary image links with a keyboard-accessible native dialog. */
-const dialog = document.querySelector('#certificate-dialog');
-let fullImage = document.querySelector('#certificate-full');
-const originalLink = document.querySelector('#certificate-original');
-if (dialog && typeof dialog.showModal === 'function') {
-  // Announce loading and failures without leaving the previous certificate visible.
-  const status = document.createElement('p');
-  status.setAttribute('role', 'status');
-  fullImage.before(status);
-  document.querySelectorAll('[data-certificate]').forEach((link) => {
-    link.addEventListener('click', (event) => {
-      // Preserve normal browser behavior for opening a link in another tab.
-      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      // A fresh image prevents the browser from painting the previous document.
-      const nextImage = new Image();
-      nextImage.id = 'certificate-full';
-      nextImage.alt = link.querySelector('img').alt;
-      nextImage.style.display = 'none';
-      fullImage.replaceWith(nextImage);
-      fullImage = nextImage;
-      status.textContent = 'Loading certificate…';
-      originalLink.href = link.href;
+// Share one native dialog across project images, certificates and the portrait.
+const viewer = document.querySelector('#image-viewer');
+if (viewer && typeof viewer.showModal === 'function') {
+  const content = viewer.querySelector('.viewer-content');
+  const status = viewer.querySelector('[role="status"]');
+  const zoom = viewer.querySelector('.viewer-zoom');
 
-      // Ignore late results after closing or switching to another certificate.
-      nextImage.onload = () => {
-        if (fullImage !== nextImage || !dialog.open) return;
-        nextImage.style.display = 'block';
+  function setZoom(enlarged) {
+    content.classList.toggle('enlarged', enlarged);
+    zoom.textContent = enlarged ? 'Fit image' : 'Zoom in';
+    content.scrollTo(0, 0);
+  }
+
+  document.querySelectorAll('.preview, .certificate-image, .portrait').forEach((link) => {
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.addEventListener('click', (event) => {
+      event.preventDefault();
+      const image = new Image();
+      image.alt = link.querySelector('img').alt;
+      image.hidden = true;
+      content.replaceChildren(image);
+      setZoom(false);
+      zoom.hidden = true;
+      status.textContent = 'Loading image…';
+      image.onload = () => {
+        if (!content.contains(image)) return;
         status.textContent = '';
+        image.hidden = false;
+        zoom.hidden = false;
       };
-      nextImage.onerror = () => {
-        if (fullImage !== nextImage || !dialog.open) return;
-        status.textContent = 'Could not load the certificate. Try the full-size image link below.';
+      image.onerror = () => {
+        if (content.contains(image)) status.textContent = 'Image unavailable. Close and try again.';
       };
-      dialog.showModal();
-      nextImage.src = link.href;
+      viewer.showModal();
+      image.src = link.href;
     });
   });
-  // Release the previous image when the viewer closes.
-  dialog.addEventListener('close', () => {
-    if (dialog.open) return;
-    fullImage.onload = null;
-    fullImage.onerror = null;
-    fullImage.style.display = 'none';
-    fullImage.removeAttribute('src');
-    status.textContent = '';
+
+  zoom.addEventListener('click', () => setZoom(!content.classList.contains('enlarged')));
+  viewer.addEventListener('click', (event) => {
+    if (!event.target.closest('img, .viewer-zoom')) viewer.close();
   });
-  // Clicking outside the modal content closes it, as does the native Escape key.
-  dialog.addEventListener('click', (event) => {
-    const bounds = dialog.getBoundingClientRect();
-    if (
-      event.target === dialog &&
-      (event.clientX < bounds.left ||
-        event.clientX > bounds.right ||
-        event.clientY < bounds.top ||
-        event.clientY > bounds.bottom)
-    )
-      dialog.close();
+  viewer.addEventListener('close', () => {
+    if (!viewer.open) content.replaceChildren();
   });
 }
 

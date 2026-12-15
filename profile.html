@@ -9,8 +9,8 @@
       content="Get to know Iñigo Agunod: skills, interests, hobbies, and projects."
     />
     <title>Profile — Iñigo Agunod</title>
-    <link rel="stylesheet" href="styles.css?v=portfolio-4" />
-    <script src="script.js?v=portfolio-4" defer></script>
+    <link rel="stylesheet" href="styles.css?v=gallery-5" />
+    <script src="script.js?v=gallery-5" defer></script>
   </head>
   <body id="home">
     <!-- Real page links work without JavaScript, including on GitHub Pages. -->
@@ -34,14 +34,16 @@
     <main class="wrap profile-page" id="main">
       <!-- The original portrait is displayed in a circular CSS frame. -->
       <section class="profile-intro" id="profile" aria-labelledby="profile-name">
-        <img
-          class="profile-photo"
-          src="assets/inigo-agunod.webp"
-          width="1254"
-          height="1254"
-          alt="Portrait of Iñigo Agunod wearing a suit and tie"
-          fetchpriority="high"
-        />
+        <a class="portrait" href="assets/inigo-agunod.webp" aria-label="Enlarge portrait">
+          <img
+            class="profile-photo"
+            src="assets/inigo-agunod.webp"
+            width="1254"
+            height="1254"
+            alt="Portrait of Iñigo Agunod wearing a suit and tie"
+            fetchpriority="high"
+          />
+        </a>
         <div>
           <p class="eyebrow">A LITTLE MORE ABOUT ME</p>
           <h1 id="profile-name">
@@ -243,24 +245,45 @@
       <section class="certificates section" id="certificates">
         <div class="section-heading">
           <div>
-            <p class="eyebrow">SEMINARS & COURSEWORK</p>
+            <p class="eyebrow">CERTIFICATION & COURSEWORK</p>
             <h2>
               Certificates
               <span class="serif">& learning.</span>
             </h2>
           </div>
           <p>
-            Seminars attended, lessons completed,
-            <br />
-            and a little progress along the way.
+            Cloud certification, coursework and seminars.
           </p>
         </div>
-        <p class="certificate-note">
-          Participation, appreciation, and course completion certificates from my learning journey.
-        </p>
         <div class="certificate-grid">
+          <article class="certificate featured-certificate">
+            <a class="certificate-image" href="assets/certificates/cloud-computing.webp">
+              <img
+                src="assets/certificates/cloud-computing.webp"
+                width="2048"
+                height="1582"
+                loading="lazy"
+                alt="Information Technology Specialist certification in Cloud Computing awarded to Iñigo Agunod"
+              />
+              <span>View certificate</span>
+            </a>
+            <div>
+              <div class="certificate-meta">
+                <span>CERTIFICATION</span>
+                <time datetime="2026-12-02">DEC 2, 2026</time>
+              </div>
+              <h3>IT Specialist – Cloud Computing</h3>
+              <p>Certiport · Pearson</p>
+              <a
+                class="text-link credential"
+                href="https://www.credly.com/badges/103e8596-fe31-41b9-a020-395568a96078/public_url"
+                target="_blank"
+                rel="noopener noreferrer"
+              >Verify on Credly ↗</a>
+            </div>
+          </article>
           <article class="certificate">
-            <a class="certificate-image" href="assets/certificates/thesis.webp" data-certificate>
+            <a class="certificate-image" href="assets/certificates/thesis.webp">
               <img
                 src="assets/certificates/thesis-thumb.webp"
                 width="640"
@@ -269,7 +292,7 @@
                 decoding="auto"
                 alt="Certificate of participation awarded to Inigo Jose Agunod for Thesis: Far From Home"
               />
-              <span>View certificate ↗</span>
+              <span>View certificate</span>
             </a>
             <div class="certificate-meta">
               <span>PARTICIPATION</span>
@@ -281,16 +304,9 @@
               <br />
               UE–CCSS RND Unit
             </p>
-            <a
-              class="text-link original"
-              href="assets/certificates/thesis.webp"
-              aria-label="Full-size image of Thesis: Far From Home"
-            >
-              Full-size image ↗
-            </a>
           </article>
           <article class="certificate">
-            <a class="certificate-image" href="assets/certificates/data-science.webp" data-certificate>
+            <a class="certificate-image" href="assets/certificates/data-science.webp">
               <img
                 src="assets/certificates/data-science-thumb.webp"
                 width="640"
@@ -299,7 +315,7 @@
                 decoding="auto"
                 alt="Certificate of appreciation for participation in A Day in a Life: An Inside Look on the Data Science Industry"
               />
-              <span>View certificate ↗</span>
+              <span>View certificate</span>
             </a>
             <div class="certificate-meta">
               <span>APPRECIATION</span>
@@ -311,16 +327,9 @@
               <br />
               UE Manila · Data Science Society
             </p>
-            <a
-              class="text-link original"
-              href="assets/certificates/data-science.webp"
-              aria-label="Full-size image of A Day in a Life"
-            >
-              Full-size image ↗
-            </a>
           </article>
           <article class="certificate">
-            <a class="certificate-image" href="assets/certificates/codechum.webp" data-certificate>
+            <a class="certificate-image" href="assets/certificates/codechum.webp">
               <img
                 src="assets/certificates/codechum-thumb.webp"
                 width="640"
@@ -329,7 +338,7 @@
                 decoding="auto"
                 alt="CodeChum certificate of completion in C++ Object-Oriented Programming for Inigo Agunod"
               />
-              <span>View certificate ↗</span>
+              <span>View certificate</span>
             </a>
             <div class="certificate-meta">
               <span>COURSE COMPLETION</span>
@@ -337,16 +346,9 @@
             </div>
             <h3>C++ Object-Oriented Programming</h3>
             <p>CCS 2102 · CodeChum</p>
-            <a
-              class="text-link original"
-              href="assets/certificates/codechum.webp"
-              aria-label="Full-size image of C++ Object-Oriented Programming"
-            >
-              Full-size image ↗
-            </a>
           </article>
           <article class="certificate">
-            <a class="certificate-image" href="assets/certificates/portfolio.webp" data-certificate>
+            <a class="certificate-image" href="assets/certificates/portfolio.webp">
               <img
                 src="assets/certificates/portfolio-thumb.webp"
                 width="640"
@@ -355,7 +357,7 @@
                 decoding="auto"
                 alt="Certificate of participation for Iñigo Jose Agunod in Crafting Your Career: Portfolio Building 101"
               />
-              <span>View certificate ↗</span>
+              <span>View certificate</span>
             </a>
             <div class="certificate-meta">
               <span>PARTICIPATION</span>
@@ -367,13 +369,6 @@
               <br />
               CCSS Student Council
             </p>
-            <a
-              class="text-link original"
-              href="assets/certificates/portfolio.webp"
-              aria-label="Full-size image of Crafting Your Career"
-            >
-              Full-size image ↗
-            </a>
           </article>
         </div>
       </section>
@@ -385,17 +380,13 @@
       <a class="back-to-top" href="#home">Back to top ↑</a>
     </footer>
     <!-- The native dialog supplies focus trapping and Escape-to-close behavior. -->
-    <dialog id="certificate-dialog" aria-labelledby="viewer-title">
+    <dialog id="image-viewer" aria-label="Image viewer">
       <div class="viewer-toolbar">
-        <h2 id="viewer-title">Certificate</h2>
-        <form method="dialog">
-          <button class="button small" aria-label="Close certificate viewer">Close ×</button>
-        </form>
+        <button type="button" class="viewer-zoom" hidden>Zoom in</button>
+        <button type="button" class="viewer-close" aria-label="Close image" autofocus>×</button>
       </div>
-      <img id="certificate-full" alt="" />
-      <a id="certificate-original" class="text-link" target="_blank" rel="noopener noreferrer">
-        Open full-size image ↗
-      </a>
+      <p role="status"></p>
+      <div class="viewer-content"></div>
     </dialog>
   </body>
 </html>
