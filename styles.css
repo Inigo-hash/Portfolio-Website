@@ -969,29 +969,6 @@ body {
 .profile-invitation {
   border-top: 1px solid var(--line);
 }
-.resume main {
-  max-width: 780px;
-  padding-block: 32px;
-}
-.resume nav {
-  justify-content: space-between;
-}
-.resume h1 {
-  margin: 36px 0 10px;
-  font-size: clamp(2rem, 5vw, 3rem);
-}
-.resume h2 {
-  font-size: 1.6em;
-  margin: 1.2em 0 0.6em;
-}
-.resume h3 {
-  font-weight: bold;
-  font-size: 1em;
-  margin-bottom: 4px;
-}
-.resume p a {
-  text-decoration: underline;
-}
 @media (max-width: 1100px) {
   .bar {
     gap: 6px;
@@ -1090,36 +1067,6 @@ body {
     padding-inline: 8px;
   }
 }
-@page {
-  margin: 14mm;
-}
-@media print {
-  .resume nav {
-    display: none;
-  }
-  .resume main {
-    width: 100%;
-    max-width: none;
-    padding: 0;
-    font-size: 11pt;
-  }
-  .resume h1 {
-    margin: 0;
-    font-size: 24pt;
-  }
-  .resume h2 {
-    margin: 0.8em 0 0.4em;
-  }
-  .resume dd,
-  .resume p {
-    line-height: 1.35;
-    margin: 4px 0 8px;
-  }
-  .resume dt {
-    padding-top: 4px;
-  }
-}
-
 .original {
   margin-top: 8px;
   padding-block: 12px;
