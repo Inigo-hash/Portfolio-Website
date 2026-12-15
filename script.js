@@ -52,7 +52,14 @@ if (dialog && typeof dialog.showModal === 'function') {
   // Clicking outside the modal content closes it, as does the native Escape key.
   dialog.addEventListener('click', (event) => {
     const bounds = dialog.getBoundingClientRect();
-    if (event.target === dialog && (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom)) dialog.close();
+    if (
+      event.target === dialog &&
+      (event.clientX < bounds.left ||
+        event.clientX > bounds.right ||
+        event.clientY < bounds.top ||
+        event.clientY > bounds.bottom)
+    )
+      dialog.close();
   });
 }
 
@@ -72,9 +79,88 @@ if (hero && 'IntersectionObserver' in window) {
 document.addEventListener('visibilitychange', updateMotion);
 updateMotion();
 
-/* Reset project disclosures on initial load and restored page visits. */
-function closeProjects() {
-  document.querySelectorAll(".project").forEach((project) => { project.open = false; });
+const header = document.querySelector('.header');
+if (header) {
+  const menu = header.querySelector('.menu-toggle');
+  const navigation = header.querySelector('nav');
+  const compact = matchMedia('(max-width:1100px)');
+  function setMenu(open) {
+    menu.hidden = !compact.matches;
+    menu.setAttribute('aria-expanded', String(open));
+    navigation.hidden = compact.matches && !open;
+  }
+  setMenu(false);
+  compact.addEventListener('change', () => setMenu(false));
+  menu.addEventListener('click', () => setMenu(navigation.hidden));
+  document.addEventListener('click', (event) => {
+    if (!menu.contains(event.target)) setMenu(false);
+  });
+  header.addEventListener('focusout', (event) => {
+    if (event.relatedTarget && !header.contains(event.relatedTarget)) setMenu(false);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !menu.hidden && !navigation.hidden) {
+      setMenu(false);
+      menu.focus();
+    }
+  });
+  const links = [...header.querySelectorAll('a[href^="#"]')];
+  const sections = links.map((link) => document.getElementById(link.hash.slice(1)));
+  function highlightSection() {
+    const top = header.offsetHeight + 24;
+    let current = 0;
+    sections.forEach((section, index) => {
+      const position = section.getBoundingClientRect().top;
+      if (position > top) return;
+      // The two profile panels share a row on wide screens.
+      if (
+        index &&
+        position === sections[current].getBoundingClientRect().top &&
+        location.hash !== links[index].hash
+      )
+        return;
+      current = index;
+    });
+    links.forEach((link, index) => {
+      if (index === current) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  window.addEventListener('hashchange', highlightSection);
+  new ResizeObserver(() => {
+    document.documentElement.style.setProperty('--offset', header.offsetHeight + 12 + 'px');
+    highlightSection();
+  }).observe(header);
+  window.addEventListener('scroll', highlightSection, { passive: true });
 }
-closeProjects();
-window.addEventListener("pageshow", closeProjects);
+
+function revealProject() {
+  const target = document.getElementById(location.hash.slice(1));
+  if (target?.matches('details.project')) {
+    target.open = true;
+    target.scrollIntoView({ behavior: 'instant' });
+  }
+}
+revealProject();
+window.addEventListener('hashchange', revealProject);
+
+const copyButton = document.querySelector('.copy-email');
+if (copyButton) {
+  copyButton.hidden = false;
+  copyButton.addEventListener('click', async () => {
+    const link = document.querySelector('.contact-links a[href^="mailto:"]');
+    const feedback = document.querySelector('#copy-status');
+    try {
+      await navigator.clipboard.writeText(link.href.slice(7));
+      feedback.textContent = 'Email copied.';
+    } catch {
+      window.getSelection().selectAllChildren(link.querySelector('span'));
+      feedback.textContent = 'Use your device’s Copy command to copy the selected address.';
+    }
+  });
+}
+const printButton = document.querySelector('#print');
+if (printButton) {
+  printButton.hidden = false;
+  printButton.addEventListener('click', () => window.print());
+}
